@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+  <defs>
+    <linearGradient id="execraTileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5D3377" />
+      <stop offset="100%" stop-color="#8F54AD" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" rx="140" fill="url(#execraTileGrad)" />
+  <g fill="#F8F7FA">
+    <rect x="176" y="168" width="288" height="72" rx="6" />
+    <rect x="176" y="284" width="248" height="72" rx="6" />
+    <rect x="176" y="400" width="288" height="72" rx="6" />
+  </g>
+</svg>
+
