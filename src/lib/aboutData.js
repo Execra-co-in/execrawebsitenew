@@ -26,9 +26,9 @@ export const ABOUT_DATA = {
     { year: '2026', kind: 'Scale', title: 'Dedicated Engineering Squads & IT Setup', where: 'execra.co.in' },
   ],
   projects: [
-    { name: 'Visdeurbel Datavis.', img: '/images/visdeurbel.webp', link: '/case-study/visdeurbel' },
-    { name: 'AI Academy', img: '/images/ai-academy-salessite.webp', link: '/case-study/ai-academy' },
-    { name: 'SRON', img: '/images/sron.webp', link: '/case-study/sron' },
+    { name: 'Vastu Sindhu', img: '/images/vastu-sindhu.jpg', link: '/#work' },
+    { name: 'BAUX', img: '/images/baux.jpg', link: '/#work' },
+    { name: 'RR Pharma', img: '/images/rr-pharma.jpg', link: '/#work' },
   ],
   switchPanels: {
     it: {
@@ -73,7 +73,7 @@ export const ABOUT_DATA = {
       body: 'We prototype custom AI agents, RAG pipelines, and interactive 3D web experiences in our internal lab.',
     },
   ],
-  photos: ['/images/visdeurbel.webp', '/images/day-to-day.webp', '/images/sron.webp'],
+  photos: ['/images/vastu-sindhu.jpg', '/images/baux.jpg', '/images/rr-pharma.jpg'],
 };
 
 if (typeof window !== 'undefined') {
