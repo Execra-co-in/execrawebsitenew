@@ -35,6 +35,12 @@ export default function ContactForm() {
       limitRate: { id: 'contact-form', throttle: 10000 },
     });
 
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan');
+    if (plan && formRef.current && formRef.current.elements.project_size) {
+      formRef.current.elements.project_size.value = plan;
+    }
+
     const handlers = [];
     document.querySelectorAll('[data-project-size]').forEach((btn) => {
       const fn = () => {

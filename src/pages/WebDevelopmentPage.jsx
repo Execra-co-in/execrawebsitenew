@@ -6,8 +6,24 @@ import { initPageEffects } from '../lib/siteEffects';
 import { initHeroParticlesPage } from '../lib/heroParticles';
 import { initServices } from '../lib/services';
 import { useHashLink } from '../lib/useHashLink';
+import { useSeo, SOFTWARE_AI_SCHEMA, breadcrumbSchema } from '../lib/seo';
 
 export default function WebDevelopmentPage() {
+  useSeo({
+    title: 'Custom Software, Cloud & AI Engineering Agency — EXECRA',
+    description:
+      'Enterprise web platforms, mobile apps, scalable APIs, AI agents & RAG pipelines, AWS/GCP Kubernetes DevOps, and dedicated engineering squads.',
+    keywords:
+      'custom software development company Gurgaon, AI agent development India, RAG pipeline engineering, Cloud DevOps agency AWS GCP Kubernetes, React Node.js agency, EXECRA',
+    path: '/web-development',
+    schemas: [
+      SOFTWARE_AI_SCHEMA,
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Software & AI', path: '/web-development' },
+      ]),
+    ],
+  });
   const handleHashLink = useHashLink();
   useEffect(() => {
     document.title = 'Software, Cloud & AI Engineering — EXECRA';

@@ -4,8 +4,21 @@ import '../styles/services.css';
 import { initPageEffects } from '../lib/siteEffects';
 import { initHeroParticlesPage } from '../lib/heroParticles';
 import { useHashLink } from '../lib/useHashLink';
+import { useSeo, breadcrumbSchema } from '../lib/seo';
 
 export default function CareerPage() {
+  useSeo({
+    title: 'Careers at EXECRA — Software, AI & Design Studio',
+    description:
+      'Explore engineering, product design, and digital marketing opportunities at EXECRA in Gurgaon, India.',
+    path: '/career',
+    schemas: [
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Careers', path: '/career' },
+      ]),
+    ],
+  });
   const handleHashLink = useHashLink();
   useEffect(() => {
     document.title = 'Careers -- EXECRA';

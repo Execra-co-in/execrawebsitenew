@@ -828,6 +828,11 @@ hr { border: 0; border-top: 1px solid var(--rule); }
   display: inline-block;
   will-change: transform;
 }
+.wordmark__glyph {
+  height: .72em;
+  width: auto;
+  display: block;
+}
 /* The negative tracking pulls each letter's box in from its right edge.
    Between letters the next one covers that, but the last letter's box ends
    at the row's edge and the row clips, so the right of the "O" was cut off.

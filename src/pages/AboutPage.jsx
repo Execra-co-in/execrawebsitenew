@@ -5,8 +5,24 @@ import { initPageEffects } from '../lib/siteEffects';
 import { initHeroParticlesPage } from '../lib/heroParticles';
 import { initAboutPage } from '../lib/aboutPage';
 import { initAboutCamera } from '../lib/aboutCamera';
+import { useSeo, ORGANIZATION_SCHEMA, breadcrumbSchema } from '../lib/seo';
 
 export default function AboutPage() {
+  useSeo({
+    title: 'About EXECRA — Top Software, AI & Digital Agency in Gurgaon',
+    description:
+      'Over 5 years of shipping custom software, cloud DevOps, AI agents, UX design, and digital marketing from Gurgaon, India.',
+    keywords:
+      'about EXECRA, software engineering studio Gurgaon, digital agency India, Vastu Sindhu, BAUX, RR Pharma',
+    path: '/about',
+    schemas: [
+      ORGANIZATION_SCHEMA,
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'About', path: '/about' },
+      ]),
+    ],
+  });
   useEffect(() => {
     document.title = 'About — EXECRA';
     const c1 = initAboutPage();

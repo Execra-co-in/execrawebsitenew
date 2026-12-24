@@ -2,13 +2,26 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Layout from '../components/Layout';
 import ContactForm from '../components/ContactForm';
+import ExecraWordmarkGlyph from '../components/ExecraWordmarkGlyph';
 import { initPageEffects } from '../lib/siteEffects';
 import { initHeroParticlesPage } from '../lib/heroParticles';
 import { initProcessDial } from '../lib/processDial';
 import { initWorkOrbit } from '../lib/workOrbit';
+import { scrollToElement } from '../lib/scroll';
+import { useSeo, ORGANIZATION_SCHEMA, HOME_FAQ_SCHEMA } from '../lib/seo';
 
 export default function HomePage() {
   const navigate = useNavigate();
+
+  useSeo({
+    title: 'EXECRA — Top Software, AI & Digital Marketing Agency in Gurgaon, India',
+    description:
+      'EXECRA (execra.co.in) is a top software development, Cloud & DevOps, AI automation, UX design, and digital marketing agency in Gurgaon, India.',
+    keywords:
+      'top software development agency Gurgaon, custom software development India, AI agents RAG agency, cloud DevOps agency, digital marketing agency Gurgaon, social media agency India, UX design studio, EXECRA',
+    path: '/',
+    schemas: [ORGANIZATION_SCHEMA, HOME_FAQ_SCHEMA],
+  });
 
   useEffect(() => {
     document.title = 'EXECRA — Enterprise Software, Cloud & AI Engineering Studio';
@@ -17,7 +30,21 @@ export default function HomePage() {
     const c3 = initProcessDial();
     const c4 = initWorkOrbit({ onNavigate: (href) => navigate(href.startsWith('/') ? href : '/' + href) });
 
+    const onAnchorClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const hash = a.getAttribute('href');
+      if (!hash || hash.length < 2) return;
+      const target = hash === '#top' ? document.body : document.getElementById(hash.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      scrollToElement(target);
+      window.history.pushState(null, '', hash);
+    };
+    document.addEventListener('click', onAnchorClick);
+
     return () => {
+      document.removeEventListener('click', onAnchorClick);
       c4();
       c3();
       c2();
@@ -84,12 +111,12 @@ export default function HomePage() {
             <div className="wordmark__inner" aria-hidden="true">
               <div className="wordmark__word" data-turn="out">
                 {word.map((ch, i) => (
-                  <span key={i} style={{ '--i': i }}>{ch}</span>
+                  <span key={i} style={{ '--i': i }} aria-label={ch}><ExecraWordmarkGlyph index={i} turn="out" /></span>
                 ))}
               </div>
               <div className="wordmark__word" data-turn="in">
                 {word.map((ch, i) => (
-                  <span key={i} style={{ '--i': i }}>{ch}</span>
+                  <span key={i} style={{ '--i': i }} aria-label={ch}><ExecraWordmarkGlyph index={i} turn="in" /></span>
                 ))}
               </div>
             </div>
@@ -260,15 +287,15 @@ export default function HomePage() {
               <span className="counter work-orbit__counter"><b data-orbit-index="">01</b> / <span data-orbit-total="">08</span></span>
             </div>
             <h2 className="work-orbit__title t-mega lines" id="work-title" data-reveal="">
-              <span><span>Built with rigor.</span></span>
-              <span><span className="soft"><span className="gradient-text">Engineered to scale.</span></span></span>
+              <span><span>Built to scale.</span></span>
+              <span><span className="soft"><span className="gradient-text">Shipped to lead.</span></span></span>
             </h2>
             <canvas className="work-orbit__canvas" aria-hidden="true" />
             <span className="work-orbit__cursor" aria-hidden="true"><span>View</span></span>
             <div className="shell work-orbit__caption">
               <p className="work-orbit__now" aria-live="polite">
-                <span className="work__title" data-orbit-title="">Scholtes Klusbedrijf</span>
-                <span className="work__tag" data-orbit-tag="">Client website · 2026</span>
+                <span className="work__title" data-orbit-title="">Vastu Sindhu</span>
+                <span className="work__tag" data-orbit-tag="">Corporate Web &amp; UI/UX · 2026</span>
               </p>
               <div className="work-orbit__nav">
                 <button className="work-orbit__arrow" type="button" data-orbit-step="-1" aria-label="Previous project">
@@ -281,15 +308,15 @@ export default function HomePage() {
                     <path d="M3 8h10M9 4l4 4-4 4" />
                   </svg>
                 </button>
-                <Link className="btn btn--compact" data-variant="primary" to="/case-study/scholtes-klusbedrijf" data-orbit-link="">
-                  <span className="btn__copy"><span className="btn__label">View case study</span></span>
-                  <span className="btn__reveal" aria-hidden="true"><span className="btn__copy"><span className="btn__label">View case study</span></span></span>
+                <a className="btn btn--compact" data-variant="primary" href="#contact" data-orbit-link="" style={{ display: 'none' }}>
+                  <span className="btn__copy"><span className="btn__label">Start a project</span></span>
+                  <span className="btn__reveal" aria-hidden="true"><span className="btn__copy"><span className="btn__label">Start a project</span></span></span>
                   <span className="btn__arrow" aria-hidden="true">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M3 8h10M9 4l4 4-4 4" />
                     </svg>
                   </span>
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -300,67 +327,60 @@ export default function HomePage() {
             </p>
             <ul className="work-grid">
               <li data-reveal="">
-                <Link className="work" to="/case-study/scholtes-klusbedrijf">
+                <div className="work">
                   <span className="work__media">
-                    <img data-parallax="" src="/images/scholtes-klusbedrijf.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async" />
-                    <span className="work__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                    <img data-parallax="" src="/images/vastu-sindhu.jpg" alt="Vastu Sindhu" width="1920" height="1200" loading="lazy" decoding="async" />
                   </span>
-                  <span className="work__meta"><span className="work__title">Scholtes Klusbedrijf</span><span className="work__tag">Client website · 2026</span></span>
-                </Link>
+                  <span className="work__meta"><span className="work__title">Vastu Sindhu</span><span className="work__tag">Corporate Web &amp; UI/UX · 2026</span></span>
+                </div>
               </li>
               <li data-reveal="" style={{ '--d': 1 }}>
-                <Link className="work" to="/case-study/mercurius-os">
+                <div className="work">
                   <span className="work__media">
-                    <img data-parallax="" src="/images/mercurius-os.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async" />
-                    <span className="work__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                    <img data-parallax="" src="/images/baux.jpg" alt="BAUX" width="1920" height="1200" loading="lazy" decoding="async" />
                   </span>
-                  <span className="work__meta"><span className="work__title">Mercurius OS</span><span className="work__tag">Client website · 2026</span></span>
-                </Link>
+                  <span className="work__meta"><span className="work__title">BAUX</span><span className="work__tag">B2B Product Showcase · 2026</span></span>
+                </div>
               </li>
               <li data-reveal="">
-                <Link className="work" to="/case-study/day-to-day">
+                <div className="work">
                   <span className="work__media">
-                    <img data-parallax="" src="/images/day-to-day.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async" />
-                    <span className="work__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                    <img data-parallax="" src="/images/rr-pharma.jpg" alt="RR Pharma" width="1920" height="1200" loading="lazy" decoding="async" />
                   </span>
-                  <span className="work__meta"><span className="work__title">day-to-day</span><span className="work__tag">Sales site · 2026</span></span>
-                </Link>
+                  <span className="work__meta"><span className="work__title">RR Pharma</span><span className="work__tag">Pharmaceutical Catalog · 2026</span></span>
+                </div>
               </li>
               <li data-reveal="" style={{ '--d': 1 }}>
-                <Link className="work" to="/case-study/visdeurbel">
+                <div className="work">
                   <span className="work__media">
-                    <img data-parallax="" src="/images/visdeurbel.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async" />
-                    <span className="work__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                    <img data-parallax="" src="/images/shuttrix.jpg" alt="Shuttrix" width="1920" height="1200" loading="lazy" decoding="async" />
                   </span>
-                  <span className="work__meta"><span className="work__title">Visdeurbel Datavis.</span><span className="work__tag">Data visualisation · 2026</span></span>
-                </Link>
+                  <span className="work__meta"><span className="work__title">Shuttrix</span><span className="work__tag">Photography &amp; Booking · 2026</span></span>
+                </div>
               </li>
               <li data-reveal="">
-                <Link className="work" to="/case-study/ai-academy">
+                <div className="work">
                   <span className="work__media">
-                    <img data-parallax="" src="/images/ai-academy-salessite.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async" />
-                    <span className="work__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                    <img data-parallax="" src="/images/vizworks.jpg" alt="VizWorks" width="1920" height="1200" loading="lazy" decoding="async" />
                   </span>
-                  <span className="work__meta"><span className="work__title">AI Academy</span><span className="work__tag">Sales site · 2026</span></span>
-                </Link>
+                  <span className="work__meta"><span className="work__title">VizWorks</span><span className="work__tag">Digital Experience &amp; Web · 2026</span></span>
+                </div>
               </li>
               <li data-reveal="" style={{ '--d': 1 }}>
-                <Link className="work" to="/case-study/sron">
+                <div className="work">
                   <span className="work__media">
-                    <img data-parallax="" src="/images/sron.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async" />
-                    <span className="work__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                    <img data-parallax="" src="/images/nexora-living.jpg" alt="Nexora Living" width="1920" height="1200" loading="lazy" decoding="async" />
                   </span>
-                  <span className="work__meta"><span className="work__title">SRON</span><span className="work__tag">Hackathon · 2026</span></span>
-                </Link>
+                  <span className="work__meta"><span className="work__title">Nexora Living</span><span className="work__tag">Real Estate &amp; Lifestyle · 2026</span></span>
+                </div>
               </li>
               <li data-reveal="">
-                <Link className="work" to="/case-study/agentic-office">
+                <div className="work">
                   <span className="work__media">
-                    <img data-parallax="" src="/images/agentic-office.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async" />
-                    <span className="work__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                    <img data-parallax="" src="/images/orvanta-systems.jpg" alt="Orvanta Systems" width="1920" height="1200" loading="lazy" decoding="async" />
                   </span>
-                  <span className="work__meta"><span className="work__title">Agentic Office</span><span className="work__tag">Source-available · 2026</span></span>
-                </Link>
+                  <span className="work__meta"><span className="work__title">Orvanta Systems</span><span className="work__tag">Enterprise B2B Tech · 2026</span></span>
+                </div>
               </li>
               <li data-reveal="" style={{ '--d': 1 }}>
                 <a className="work work--slot" href="#contact">

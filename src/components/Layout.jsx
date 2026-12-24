@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { scrollToElement } from '../lib/scroll';
 
 export default function Layout({ children, isHome = false }) {
   const menuRef = useRef(null);
@@ -86,16 +87,10 @@ export default function Layout({ children, isHome = false }) {
   const handleHashLink = (e, hash) => {
     e.preventDefault();
     closeMenu();
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scrollToTarget = () => {
       const target = hash === '#top' ? document.body : document.getElementById(hash.slice(1));
       if (!target) return;
-      if (window.miscLenis) {
-        window.miscLenis.start();
-        window.miscLenis.scrollTo(target === document.body ? 0 : target, { offset: 0 });
-      } else {
-        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      }
+      scrollToElement(target);
       window.history.pushState(null, '', hash);
     };
 

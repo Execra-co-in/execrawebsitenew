@@ -5,8 +5,15 @@ import '../styles/services.css';
 import { initPageEffects } from '../lib/siteEffects';
 import { initHeroParticlesPage } from '../lib/heroParticles';
 import { useHashLink } from '../lib/useHashLink';
+import { useSeo } from '../lib/seo';
 
 export default function NotFoundPage() {
+  useSeo({
+    title: '404 — Page not found — EXECRA',
+    description: 'The requested page could not be found on EXECRA.',
+    robots: 'noindex, follow',
+    path: '/404',
+  });
   const handleHashLink = useHashLink();
   useEffect(() => {
     document.title = '404 — Page not found — EXECRA';

@@ -140,9 +140,9 @@ export function initWorkOrbit({ onNavigate } = {}) {
     if (disposed) return;
     const stage = section.querySelector('.work-orbit__stage');
     const canvas = section.querySelector('.work-orbit__canvas');
-    const links = Array.from(section.querySelectorAll('.work-grid a'));
+    const links = Array.from(section.querySelectorAll('.work-grid .work'));
     const items = links.map((a) => ({
-      href: a.getAttribute('href'),
+      href: a.getAttribute('href') || null,
       img: a.querySelector('img') ? a.querySelector('img').getAttribute('src') : null,
       title: a.querySelector('.work__title').textContent.trim(),
       tag: a.querySelector('.work__tag').textContent.trim(),
@@ -288,10 +288,15 @@ export function initWorkOrbit({ onNavigate } = {}) {
       if (elTitle) elTitle.textContent = item.title;
       if (elTag) elTag.textContent = item.tag;
       if (elLink) {
-        elLink.setAttribute('href', item.href);
-        elLink.querySelectorAll('.btn__label').forEach((l) => {
-          l.textContent = item.slot ? 'Start a project' : 'View case study';
-        });
+        if (item.href) {
+          elLink.style.display = '';
+          elLink.setAttribute('href', item.href);
+          elLink.querySelectorAll('.btn__label').forEach((l) => {
+            l.textContent = item.slot ? 'Start a project' : 'View case study';
+          });
+        } else {
+          elLink.style.display = 'none';
+        }
       }
       section.style.setProperty('--orbit-pulse', String(Math.random()));
       section.classList.remove('is-switch');
@@ -346,8 +351,9 @@ export function initWorkOrbit({ onNavigate } = {}) {
       setCaption(nearest(rot));
       section.classList.toggle('is-empty', Math.abs(rot - nearest(rot) * STEP) > STEP * 0.75);
       hovered = dragging ? null : pick();
-      stage.classList.toggle('is-pointing', !!hovered);
-      if (cursor) cursor.classList.toggle('is-on', !!hovered);
+      const canOpen = !!(hovered && items[hovered.userData.index].href);
+      stage.classList.toggle('is-pointing', canOpen);
+      if (cursor) cursor.classList.toggle('is-on', canOpen);
 
       renderer.render(scene, camera);
 
@@ -456,9 +462,20 @@ export function initWorkOrbit({ onNavigate } = {}) {
         const hit = pick();
         if (hit) {
           const href = items[hit.userData.index].href;
-          if (onNavigate) onNavigate(href);
-          else window.location.href = href;
-          return;
+          if (href) {
+            if (href.startsWith('#')) {
+              const target = document.getElementById(href.slice(1));
+              if (target) {
+                if (window.miscLenis) window.miscLenis.scrollTo(target, { offset: 0 });
+                else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            } else if (onNavigate) {
+              onNavigate(href);
+            } else {
+              window.location.href = href;
+            }
+            return;
+          }
         }
       }
       if (performance.now() - lastT < 90) dragTarget += vel * 10;

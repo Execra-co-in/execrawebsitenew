@@ -6,8 +6,24 @@ import { initPageEffects } from '../lib/siteEffects';
 import { initHeroParticlesPage } from '../lib/heroParticles';
 import { initServices } from '../lib/services';
 import { useHashLink } from '../lib/useHashLink';
+import { useSeo, DIGITAL_MARKETING_SCHEMA, breadcrumbSchema } from '../lib/seo';
 
 export default function DigitalMarketingPage() {
+  useSeo({
+    title: 'Top Digital Marketing & Social Media Agency in Gurgaon — EXECRA',
+    description:
+      'End-to-end social media management, Instagram reels, shoots, Meta ads, influencer marketing, and analytics in Gurgaon & India. Plans starting at ₹9,999/month.',
+    keywords:
+      'digital marketing agency Gurgaon, social media marketing agency India, Instagram reels agency, Meta ads management Gurgaon, influencer marketing agency, EXECRA',
+    path: '/digital-marketing',
+    schemas: [
+      DIGITAL_MARKETING_SCHEMA,
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Digital Marketing', path: '/digital-marketing' },
+      ]),
+    ],
+  });
   const handleHashLink = useHashLink();
   useEffect(() => {
     document.title = 'Digital Marketing & Social Media — EXECRA';
@@ -49,7 +65,7 @@ export default function DigitalMarketingPage() {
                 <span className="btn__reveal" aria-hidden="true"><span className="btn__copy"><span className="btn__label">Book a free audit</span><span className="btn__caption">No commitment · Simple growth plan</span></span></span>
                 <span className="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
               </a>
-              <a className="btn" data-variant="secondary" href="/#dm-pricing" onClick={(e) => handleHashLink(e, '#dm-pricing')}>
+              <a className="btn" data-variant="secondary" href="#dm-pricing" onClick={(e) => handleHashLink(e, '#dm-pricing')}>
                 <span className="btn__copy"><span className="btn__label">See pricing</span></span>
                 <span className="btn__reveal" aria-hidden="true"><span className="btn__copy"><span className="btn__label">See pricing</span></span></span>
                 <span className="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>

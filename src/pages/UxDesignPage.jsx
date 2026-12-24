@@ -6,8 +6,24 @@ import { initPageEffects } from '../lib/siteEffects';
 import { initHeroParticlesPage } from '../lib/heroParticles';
 import { initServices } from '../lib/services';
 import { useHashLink } from '../lib/useHashLink';
+import { useSeo, UX_DESIGN_SCHEMA, breadcrumbSchema } from '../lib/seo';
 
 export default function UxDesignPage() {
+  useSeo({
+    title: 'Product & UX Design Agency in Gurgaon — EXECRA',
+    description:
+      'Research-led UX design, wireframing, Figma prototyping, visual design systems, and usability testing by EXECRA in Gurgaon, India.',
+    keywords:
+      'UX design agency Gurgaon, UI UX design studio India, product design agency, Figma design systems, usability testing, EXECRA',
+    path: '/ux-design',
+    schemas: [
+      UX_DESIGN_SCHEMA,
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'UX Design', path: '/ux-design' },
+      ]),
+    ],
+  });
   const handleHashLink = useHashLink();
   useEffect(() => {
     document.title = 'Product & UX Design — EXECRA';
