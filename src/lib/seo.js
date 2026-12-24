@@ -152,6 +152,21 @@ export const HOME_FAQ_SCHEMA = {
   ],
 };
 
+export const PORTFOLIO_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'EXECRA Featured Work',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Vastu Sindhu — Corporate Web & UI/UX' },
+    { '@type': 'ListItem', position: 2, name: 'BAUX — B2B Product Showcase' },
+    { '@type': 'ListItem', position: 3, name: 'RR Pharma — Pharmaceutical B2B Catalog' },
+    { '@type': 'ListItem', position: 4, name: 'Shuttrix — Photography & Event Booking Platform' },
+    { '@type': 'ListItem', position: 5, name: 'VizWorks — Digital Experience & WebGL Visualization' },
+    { '@type': 'ListItem', position: 6, name: 'Nexora Living — Real Estate & Lifestyle Platform' },
+    { '@type': 'ListItem', position: 7, name: 'Orvanta Systems — Enterprise Cloud & AI Platform' },
+  ],
+};
+
 export function breadcrumbSchema(items) {
   return {
     '@context': 'https://schema.org',

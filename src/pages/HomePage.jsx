@@ -8,7 +8,7 @@ import { initHeroParticlesPage } from '../lib/heroParticles';
 import { initProcessDial } from '../lib/processDial';
 import { initWorkOrbit } from '../lib/workOrbit';
 import { scrollToElement } from '../lib/scroll';
-import { useSeo, ORGANIZATION_SCHEMA, HOME_FAQ_SCHEMA } from '../lib/seo';
+import { useSeo, ORGANIZATION_SCHEMA, HOME_FAQ_SCHEMA, PORTFOLIO_SCHEMA } from '../lib/seo';
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ export default function HomePage() {
     keywords:
       'top software development agency Gurgaon, custom software development India, AI agents RAG agency, cloud DevOps agency, digital marketing agency Gurgaon, social media agency India, UX design studio, EXECRA',
     path: '/',
-    schemas: [ORGANIZATION_SCHEMA, HOME_FAQ_SCHEMA],
+    schemas: [ORGANIZATION_SCHEMA, HOME_FAQ_SCHEMA, PORTFOLIO_SCHEMA],
   });
 
   useEffect(() => {

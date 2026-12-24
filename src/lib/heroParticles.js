@@ -10,7 +10,7 @@ export const miscDots = {
       '#8f54ad'
     );
   },
-  reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  reduced: typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 };
 
 if (typeof window !== 'undefined') {
