@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 const SITE_URL = 'https://execra.co.in';
-const DEFAULT_IMAGE = `${SITE_URL}/images/execra-icon.svg`;
+const DEFAULT_IMAGE = `${SITE_URL}/images/og-image.jpg`;
 
 function upsertMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -39,15 +39,12 @@ export function useSeo({
     if (description) {
       upsertMeta('name', 'description', description);
       upsertMeta('property', 'og:description', description);
-      upsertMeta('name', 'twitter:description', description);
     }
     if (keywords) upsertMeta('name', 'keywords', keywords);
     upsertMeta('name', 'robots', robots);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:url', url);
     upsertMeta('property', 'og:image', DEFAULT_IMAGE);
-    upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:image', DEFAULT_IMAGE);
     upsertLink('canonical', url);
 
     document.head.querySelectorAll('script[data-seo-ld="1"]').forEach((n) => n.remove());
@@ -68,7 +65,7 @@ export const ORGANIZATION_SCHEMA = {
   name: 'EXECRA',
   url: SITE_URL,
   logo: `${SITE_URL}/images/execra-icon.svg`,
-  image: `${SITE_URL}/images/execra-icon.svg`,
+  image: `${SITE_URL}/images/og-image.jpg`,
   email: 'info@execra.co.in',
   telephone: '+91-63987-12858',
   description:

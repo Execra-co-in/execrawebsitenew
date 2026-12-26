@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
 
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MESSAGE_MIN = 10;
 
@@ -29,12 +26,6 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({ first_name: '', last_name: '', email: '', message: '' });
 
   useEffect(() => {
-    emailjs.init({
-      publicKey: EMAILJS_PUBLIC_KEY,
-      blockHeadless: true,
-      limitRate: { id: 'contact-form', throttle: 10000 },
-    });
-
     const params = new URLSearchParams(window.location.search);
     const plan = params.get('plan');
     if (plan && formRef.current && formRef.current.elements.project_size) {
@@ -112,8 +103,29 @@ export default function ContactForm() {
       to_email: 'info@execra.co.in',
     };
 
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params).then(
-      () => {
+    const handleError = (message) => {
+      setBtnState('error');
+      setTimeout(() => setBtnState('idle'), 450);
+      setStatus({
+        text: message || 'Something went wrong sending the form — try again or email info@execra.co.in.',
+        kind: 'error',
+      });
+    };
+
+    fetch(`${API_URL}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (data.fields) {
+            setErrors((prev) => ({ ...prev, ...data.fields }));
+          }
+          handleError(data.error);
+          return;
+        }
         setBtnState('sent');
         setStatus({ text: "Sent. I'll reply within one working day.", kind: 'success' });
         form.reset();
@@ -123,19 +135,10 @@ export default function ContactForm() {
         setTimeout(() => {
           setBtnState('idle');
         }, 3200);
-      },
-      (err) => {
-        setBtnState('error');
-        setTimeout(() => setBtnState('idle'), 450);
-        const blocked = err && (err.status === 429 || err.status === 451);
-        setStatus({
-          text: blocked
-            ? 'Please wait a few seconds before sending another enquiry.'
-            : 'Something went wrong sending the form — try again or email info@execra.co.in.',
-          kind: 'error',
-        });
-      }
-    );
+      })
+      .catch(() => {
+        handleError('Could not reach the server — please try again or email info@execra.co.in.');
+      });
   };
 
   return (

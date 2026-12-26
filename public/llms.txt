@@ -1,0 +1,43 @@
+# EXECRA
+
+> EXECRA (https://execra.co.in) is a software engineering, Cloud & DevOps, AI automation, product UX design, and digital marketing agency headquartered in Gurgaon, Haryana, India. We design, build, and grow digital products for startups and enterprises in India and worldwide.
+
+## Core Pages
+
+- [Home](https://execra.co.in/): Overview of EXECRA's engineering, AI, UX design, and digital marketing capabilities, featured work, FAQs, and contact form.
+- [Software, Cloud & AI Engineering](https://execra.co.in/web-development): Custom web platforms, mobile apps, scalable APIs, AI agents & RAG pipelines, AWS/GCP Kubernetes DevOps, and dedicated engineering squads.
+- [Product & UX Design](https://execra.co.in/ux-design): User research, wireframing, interactive Figma prototyping, visual design systems, and usability testing.
+- [Digital Marketing & Social Media](https://execra.co.in/digital-marketing): End-to-end social media management across Instagram, Facebook, YouTube, X, and LinkedIn, including strategy, graphic design, reels & AI video, shoots, Meta ads, influencer marketing, and analytics.
+- [About EXECRA](https://execra.co.in/about): Studio background, team culture, approach, and mission.
+- [Careers](https://execra.co.in/career): Current open positions and hiring status.
+
+## Digital Marketing Plans (INR)
+
+- **Starter — ₹9,999/month**: 12 posts and carousels, 2 platforms, weekly stories, Google Business upkeep, monthly report.
+- **Growth — ₹19,999/month**: 16 posts and 4 reels, 3 platforms, weekly stories, comment and DM replies, Google Business upkeep, detailed monthly report.
+- **Premium — ₹34,999/month**: 24 posts and 8 reels, 4 platforms, daily stories, Meta ads management, influencer coordination, 1 shoot/quarter.
+
+## Software Engagement Models
+
+- Fixed-price milestones for well-scoped builds
+- Monthly squad retainers for ongoing product development
+- Time-and-materials for embedded engineering and staff augmentation
+
+Clients retain 100% ownership of all source code, cloud infrastructure configurations, and design systems.
+
+## Featured Work
+
+- **Vastu Sindhu** — Corporate Web & UI/UX
+- **BAUX** — B2B Product Showcase
+- **RR Pharma** — Pharmaceutical B2B Catalog
+- **Shuttrix** — Photography & Event Booking Platform
+- **VizWorks** — Digital Experience & WebGL Visualization
+- **Nexora Living** — Real Estate & Lifestyle Platform
+- **Orvanta Systems** — Enterprise Cloud & AI Platform
+
+## Contact
+
+- Website: https://execra.co.in
+- Email: info@execra.co.in
+- Phone: +91-63987-12858
+- Location: Gurgaon, Haryana, India (serving Delhi NCR, India, and worldwide)

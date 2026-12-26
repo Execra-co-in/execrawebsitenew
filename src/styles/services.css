@@ -5,8 +5,8 @@
    ================================================================== */
 
 /* ── Page hero ──────────────────────────────────────────────────────
-   The homepage hero's graphite ground, shorter, with the copy sitting
-   on the bottom edge and a bar of meta underneath.
+   Matches the homepage hero's light dotted ground and purple particle
+   mark, with Space Grotesk for a distinct subpage display voice.
    ──────────────────────────────────────────────────────────────── */
 .page-hero {
   position: relative;
@@ -15,14 +15,19 @@
   flex-direction: column;
   min-height: min(100svh, 60rem);
   padding-top: var(--header-h);
-  background:
-    var(--dots),
-    radial-gradient(120% 90% at 85% 10%, #828282 0%, transparent 60%),
-    radial-gradient(90% 80% at 10% 100%, #4a4a4a 0%, transparent 65%),
-    radial-gradient(70% 60% at 70% 85%, #767676 0%, transparent 70%),
-    #545454;
+  background: var(--dots), var(--canvas);
 }
 .page-hero--short { min-height: min(78svh, 48rem); }
+.page-hero .hero__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  --dot-color: var(--brand-accent);
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) { .page-hero .hero__particles { opacity: .35; } }
+@media (max-width: 47.99rem) { .page-hero .hero__particles { display: none; } }
 .page-hero__grid {
   position: relative;
   z-index: 1;
@@ -37,8 +42,24 @@
   gap: var(--space-md);
   align-content: end;
 }
-.page-hero__title { max-width: 12ch; }
-.page-hero__sub { max-width: 30ch; color: var(--ink-soft); text-wrap: balance; }
+.page-hero__title {
+  max-width: 12ch;
+  font-family: 'Space Grotesk', var(--font);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.page-hero__sub {
+  max-width: 30ch;
+  font-family: 'Space Grotesk', var(--font);
+  letter-spacing: -0.025em;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.page-hero .pill {
+  color: var(--ink);
+  border-color: var(--btn-border);
+  background: var(--field);
+}
 .page-hero__art {
   grid-column: 1 / -1;
   display: none;

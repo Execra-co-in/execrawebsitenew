@@ -39,7 +39,8 @@ export default function DigitalMarketingPage() {
 
   return (
     <Layout>
-      <section className="page-hero" data-surface="graphite" aria-labelledby="page-title">
+      <section className="page-hero" data-surface="light" aria-labelledby="page-title">
+        <canvas className="hero__particles" data-align="right" aria-hidden="true" />
         <div className="grain" aria-hidden="true" />
         <div className="shell grid-page page-hero__grid">
           <div className="page-hero__text">

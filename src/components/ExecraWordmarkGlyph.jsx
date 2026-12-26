@@ -3,14 +3,14 @@ import React from 'react';
 const LETTER_DEFS = [
   {
     id: 'execra-g0',
-    viewBox: '0 0 88 100',
+    viewBox: '0 0 94 100',
     c1: '#050208',
     c2: '#13071c',
     render: (fill) => (
       <g fill={fill}>
-        <rect x="0" y="2" width="88" height="22" rx="1.5" />
-        <rect x="0" y="39" width="76" height="22" rx="1.5" />
-        <rect x="0" y="76" width="88" height="22" rx="1.5" />
+        <rect x="0" y="1" width="94" height="23" rx="1.5" />
+        <rect x="0" y="38.5" width="80" height="23" rx="1.5" />
+        <rect x="0" y="76" width="94" height="23" rx="1.5" />
       </g>
     ),
   },
@@ -21,25 +21,25 @@ const LETTER_DEFS = [
     c2: '#231030',
     render: (fill) => (
       <g fill={fill}>
-        {/* Top-left wedge */}
-        <polygon points="2,2 34,2 21,29 14,29" />
+        {/* Top-left wedge (aligned along the \ diagonal, stroke thickness matched to CRA) */}
+        <polygon points="2,2 30,2 41.5,18.73 27.5,39.09" />
         {/* Main diagonal slash */}
-        <polygon points="72,2 96,2 26,98 2,98" />
-        {/* Bottom-right wedge */}
-        <polygon points="62,71 84,71 96,98 62,98" />
+        <polygon points="68,2 96,2 30,98 2,98" />
+        {/* Bottom-right wedge (180° mirror of top-left wedge) */}
+        <polygon points="70.5,60.91 56.5,81.27 68,98 96,98" />
       </g>
     ),
   },
   {
     id: 'execra-g2',
-    viewBox: '0 0 88 100',
+    viewBox: '0 0 94 100',
     c1: '#231030',
     c2: '#351b47',
     render: (fill) => (
       <g fill={fill}>
-        <rect x="0" y="2" width="88" height="22" rx="1.5" />
-        <rect x="0" y="39" width="76" height="22" rx="1.5" />
-        <rect x="0" y="76" width="88" height="22" rx="1.5" />
+        <rect x="0" y="1" width="94" height="23" rx="1.5" />
+        <rect x="0" y="38.5" width="80" height="23" rx="1.5" />
+        <rect x="0" y="76" width="94" height="23" rx="1.5" />
       </g>
     ),
   },

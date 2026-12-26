@@ -1,4 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 210" width="800" height="210">
-  <text x="400" y="164" text-anchor="middle" font-family="Overused Grotesk, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="168" letter-spacing="0.02em" fill="#ffffff">EXECRA</text>
+  <g fill="#ffffff" transform="translate(12.4 45) scale(1.2)">
+    <!-- E -->
+    <g transform="translate(0 0)">
+      <rect x="0" y="1" width="94" height="23" rx="1.5" />
+      <rect x="0" y="38.5" width="80" height="23" rx="1.5" />
+      <rect x="0" y="76" width="94" height="23" rx="1.5" />
+    </g>
+    <!-- X -->
+    <g transform="translate(108 0)">
+      <polygon points="2,2 30,2 41.5,18.73 27.5,39.09" />
+      <polygon points="68,2 96,2 30,98 2,98" />
+      <polygon points="70.5,60.91 56.5,81.27 68,98 96,98" />
+    </g>
+    <!-- E -->
+    <g transform="translate(220 0)">
+      <rect x="0" y="1" width="94" height="23" rx="1.5" />
+      <rect x="0" y="38.5" width="80" height="23" rx="1.5" />
+      <rect x="0" y="76" width="94" height="23" rx="1.5" />
+    </g>
+    <!-- C -->
+    <g transform="translate(328 0)">
+      <path d="M89,26 C81,10 66,1 48,1 C21,1 2,22 2,50 C2,78 21,99 48,99 C67,99 82,89 90,73 L69,62 C64,72 57,77 48,77 C33,77 25,65 25,50 C25,35 33,23 48,23 C57,23 64,28 69,37 Z" />
+    </g>
+    <!-- R -->
+    <g transform="translate(436 0)">
+      <rect x="2" y="42" width="23" height="56" rx="1.5" />
+      <path d="M2,2 L54,2 C76,2 91,15 91,34 C91,48 82,59 69,63 L94,98 L67,98 L45,64 L36,64 L36,44 L52,44 C62,44 68,40 68,33 C68,26 62,22 52,22 L16,22 Z" />
+    </g>
+    <!-- A -->
+    <g transform="translate(546 0)">
+      <polygon points="50,1 63,1 98,98 73,98 50,33 27,98 2,98 37,1" />
+      <polygon points="36,56 68,56 75,76 29,76" />
+    </g>
+  </g>
 </svg>
-
